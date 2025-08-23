@@ -9,7 +9,7 @@ import ZoneDashboard from "../pages/ZoneDashboard";
 import UserProfile from "../pages/UserProfile";
 import UserSubscription from "../pages/UserSubscription";
 import ConfirmEmail from "../pages/ConfirmEmail";
-import Admin from "../pages/Admin"; // Import Admin component
+import AdminDashboard from "../pages/AdminDashboard"; // Import AdminDashboard component
 
 const AppRoutes = () => {
   return (
@@ -18,7 +18,7 @@ const AppRoutes = () => {
         <Route path="/" element={<Login />} />
         <Route path="/register" element={<RegisterForm />} />
         <Route path="/confirm/email/:user/:token" element={<ConfirmEmail />} />
-        <Route path="/admin" element={<Admin />} />
+        <Route path="/admin" element={<AdminDashboard />} />
         <Route element={<DashboardLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/dashboard/:token" element={<Dashboard />} />
