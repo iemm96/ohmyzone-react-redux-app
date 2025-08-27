@@ -22,7 +22,7 @@ import CircularProgressComponent from "../components/CircularProgressComponent";
 import CurrentSubscription from "../components/CurrentSubscription";
 import DownloadIcon from "@mui/icons-material/Download";
 import VisibilityIcon from "@mui/icons-material/Visibility";
-import { Add, CloudDownload } from "@mui/icons-material";
+import { Add, CloudDownload, Create } from "@mui/icons-material";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
@@ -39,6 +39,7 @@ import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import InboxIcon from "@mui/icons-material/MoveToInbox";
 import MailIcon from "@mui/icons-material/Mail";
+import CreateOrderForm from "../components/CreateOrderForm";
 
 const CreateOrderDrawer = ({
   toggleDrawer,
@@ -48,19 +49,8 @@ const CreateOrderDrawer = ({
   open: boolean;
 }) => {
   const DrawerList = (
-    <Box sx={{ width: 250 }} role="presentation" onClick={() => toggleDrawer()}>
-      <List>
-        {["Inbox", "Starred", "Send email", "Drafts"].map((text, index) => (
-          <ListItem key={text} disablePadding>
-            <ListItemButton>
-              <ListItemIcon>
-                {index % 2 === 0 ? <InboxIcon /> : <MailIcon />}
-              </ListItemIcon>
-              <ListItemText primary={text} />
-            </ListItemButton>
-          </ListItem>
-        ))}
-      </List>
+    <Box sx={{ width: 250 }} role="presentation">
+      <CreateOrderForm />
       <Divider />
       <List>
         {["All mail", "Trash", "Spam"].map((text, index) => (
@@ -79,7 +69,7 @@ const CreateOrderDrawer = ({
 
   return (
     <div>
-      <Drawer open={open} onClose={() => toggleDrawer()}>
+      <Drawer open={open} onClose={() => toggleDrawer()} anchor="right">
         {DrawerList}
       </Drawer>
     </div>
