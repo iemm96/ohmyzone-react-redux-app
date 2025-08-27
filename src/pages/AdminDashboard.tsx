@@ -22,7 +22,7 @@ import CircularProgressComponent from "../components/CircularProgressComponent";
 import CurrentSubscription from "../components/CurrentSubscription";
 import DownloadIcon from "@mui/icons-material/Download";
 import VisibilityIcon from "@mui/icons-material/Visibility";
-import { CloudDownload } from "@mui/icons-material";
+import { Add, CloudDownload } from "@mui/icons-material";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
@@ -30,6 +30,66 @@ import Toolbar from "@mui/material/Toolbar";
 import Button from "@mui/material/Button";
 import MenuIcon from "@mui/icons-material/Menu";
 import { orange } from "@mui/material/colors";
+import Drawer from "@mui/material/Drawer";
+import List from "@mui/material/List";
+import Divider from "@mui/material/Divider";
+import ListItem from "@mui/material/ListItem";
+import ListItemButton from "@mui/material/ListItemButton";
+import ListItemIcon from "@mui/material/ListItemIcon";
+import ListItemText from "@mui/material/ListItemText";
+import InboxIcon from "@mui/icons-material/MoveToInbox";
+import MailIcon from "@mui/icons-material/Mail";
+
+const CreateOrderDrawer = ({
+  toggleDrawer,
+  open,
+}: {
+  toggleDrawer: (open: boolean) => void;
+  open: boolean;
+}) => {
+  const DrawerList = (
+    <Box
+      sx={{ width: 250 }}
+      role="presentation"
+      onClick={() => toggleDrawer(false)}
+    >
+      <List>
+        {["Inbox", "Starred", "Send email", "Drafts"].map((text, index) => (
+          <ListItem key={text} disablePadding>
+            <ListItemButton>
+              <ListItemIcon>
+                {index % 2 === 0 ? <InboxIcon /> : <MailIcon />}
+              </ListItemIcon>
+              <ListItemText primary={text} />
+            </ListItemButton>
+          </ListItem>
+        ))}
+      </List>
+      <Divider />
+      <List>
+        {["All mail", "Trash", "Spam"].map((text, index) => (
+          <ListItem key={text} disablePadding>
+            <ListItemButton>
+              <ListItemIcon>
+                {index % 2 === 0 ? <InboxIcon /> : <MailIcon />}
+              </ListItemIcon>
+              <ListItemText primary={text} />
+            </ListItemButton>
+          </ListItem>
+        ))}
+      </List>
+    </Box>
+  );
+
+  return (
+    <div>
+      <Button onClick={() => toggleDrawer(true)}>Open drawer</Button>
+      <Drawer open={open} onClose={() => toggleDrawer(false)}>
+        {DrawerList}
+      </Drawer>
+    </div>
+  );
+};
 
 const Header = () => {
   return (
@@ -127,6 +187,11 @@ const theme = createTheme({
 const AdminDashboard = () => {
   const { auth, subscription } = useSelector((state: any) => state);
   const [currentSubscription, setCurrentSubscription] = useState<any>(null);
+  const [open, setOpen] = useState(false);
+
+  const toggleDrawer = (newOpen: boolean) => () => {
+    setOpen(newOpen);
+  };
 
   const getSubscription = async () => {
     const subscriptionResult = await fetchRecord(
@@ -139,8 +204,14 @@ const AdminDashboard = () => {
   return (
     <ThemeProvider theme={theme}>
       <Header />
+      <CreateOrderDrawer open={open} toggleDrawer={toggleDrawer} />
       <Container>
-        <Grid container>
+        <Grid sx={{ mt: 8 }} spacing={2} container>
+          <Grid xs={12} item>
+            <Button variant="contained" color="primary" startIcon={<Add />}>
+              Crear orden
+            </Button>
+          </Grid>
           <Grid item xs={12}>
             <DataGrid
               loading={false}
