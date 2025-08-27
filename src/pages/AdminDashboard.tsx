@@ -44,15 +44,11 @@ const CreateOrderDrawer = ({
   toggleDrawer,
   open,
 }: {
-  toggleDrawer: (open: boolean) => void;
+  toggleDrawer: () => void;
   open: boolean;
 }) => {
   const DrawerList = (
-    <Box
-      sx={{ width: 250 }}
-      role="presentation"
-      onClick={() => toggleDrawer(false)}
-    >
+    <Box sx={{ width: 250 }} role="presentation" onClick={() => toggleDrawer()}>
       <List>
         {["Inbox", "Starred", "Send email", "Drafts"].map((text, index) => (
           <ListItem key={text} disablePadding>
@@ -83,8 +79,7 @@ const CreateOrderDrawer = ({
 
   return (
     <div>
-      <Button onClick={() => toggleDrawer(true)}>Open drawer</Button>
-      <Drawer open={open} onClose={() => toggleDrawer(false)}>
+      <Drawer open={open} onClose={() => toggleDrawer()}>
         {DrawerList}
       </Drawer>
     </div>
@@ -189,8 +184,8 @@ const AdminDashboard = () => {
   const [currentSubscription, setCurrentSubscription] = useState<any>(null);
   const [open, setOpen] = useState(false);
 
-  const toggleDrawer = (newOpen: boolean) => () => {
-    setOpen(newOpen);
+  const toggleDrawer = () => {
+    setOpen(!open);
   };
 
   const getSubscription = async () => {
@@ -208,7 +203,12 @@ const AdminDashboard = () => {
       <Container>
         <Grid sx={{ mt: 8 }} spacing={2} container>
           <Grid xs={12} item>
-            <Button variant="contained" color="primary" startIcon={<Add />}>
+            <Button
+              onClick={() => toggleDrawer()}
+              variant="contained"
+              color="primary"
+              startIcon={<Add />}
+            >
               Crear orden
             </Button>
           </Grid>
