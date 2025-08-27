@@ -21,6 +21,69 @@ import CurrentSubscription from "../components/CurrentSubscription";
 import DownloadIcon from "@mui/icons-material/Download";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import { CloudDownload } from "@mui/icons-material";
+import { DataGrid, GridColDef } from "@mui/x-data-grid";
+
+const columns = [
+  { field: "id", headerName: "Rollo", width: 90 },
+  {
+    field: "clientName",
+    headerName: "Nombre",
+    width: 150,
+    editable: true,
+  },
+  {
+    field: "status",
+    headerName: "Status",
+    width: 150,
+    editable: true,
+  },
+  {
+    field: "negatives",
+    headerName: "Negativos",
+    type: "number",
+    width: 110,
+    editable: true,
+  },
+  {
+    field: "fullName",
+    headerName: "Fecha de ingreso",
+    description: "This column has a value getter and is not sortable.",
+    sortable: false,
+    width: 160,
+    valueGetter: (params: any) =>
+      `${params.row.clientName || ""} ${params.row.status || ""}`,
+  },
+  {
+    field: "fullName",
+    headerName: "Fecha máximo envio",
+    description: "This column has a value getter and is not sortable.",
+    sortable: false,
+    width: 160,
+    valueGetter: (params: any) =>
+      `${params.row.clientName || ""} ${params.row.status || ""}`,
+  },
+  {
+    field: "fullName",
+    headerName: "Pago",
+    description: "This column has a value getter and is not sortable.",
+    sortable: false,
+    width: 160,
+    valueGetter: (params: any) =>
+      `${params.row.clientName || ""} ${params.row.status || ""}`,
+  },
+];
+
+const rows = [
+  { id: 1, status: "Snow", clientName: "Jon", negatives: 14 },
+  { id: 2, status: "Lannister", clientName: "Cersei", negatives: 31 },
+  { id: 3, status: "Lannister", clientName: "Jaime", negatives: 31 },
+  { id: 4, status: "Stark", clientName: "Arya", negatives: 11 },
+  { id: 5, status: "Targaryen", clientName: "Daenerys", negatives: null },
+  { id: 6, status: "Melisandre", clientName: null, negatives: 150 },
+  { id: 7, status: "Clifford", clientName: "Ferrara", negatives: 44 },
+  { id: 8, status: "Frances", clientName: "Rossini", negatives: 36 },
+  { id: 9, status: "Roxie", clientName: "Harvey", negatives: 65 },
+];
 
 const AdminDashboard = () => {
   const { auth, subscription } = useSelector((state: any) => state);
@@ -39,6 +102,12 @@ const AdminDashboard = () => {
     <Container>
       <Grid container>
         <Grid item xs={12}>
+          <DataGrid
+            loading={false}
+            rows={rows}
+            columns={columns}
+            getRowId={(row: any) => (row?._id ? row._id : row.id)}
+          />
           <TableContainer component={Paper}>
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHead>
@@ -61,7 +130,7 @@ const AdminDashboard = () => {
                   </TableCell>
                   <TableCell align="right">Alicia moreno</TableCell>
                   <TableCell align="right">Ingresado</TableCell>
-                  <TableCell align="right">Solicitados</TableCell>
+                  <TableCell align="right"></TableCell>
                   <TableCell align="right">12/12/2024</TableCell>
                   <TableCell align="right">12/12/2024</TableCell>
                   <TableCell align="right">
