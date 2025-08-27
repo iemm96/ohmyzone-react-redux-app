@@ -12,6 +12,8 @@ import {
   TableBody,
   IconButton,
   Tooltip,
+  ThemeProvider,
+  createTheme,
 } from "@mui/material";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
@@ -22,7 +24,36 @@ import DownloadIcon from "@mui/icons-material/Download";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import { CloudDownload } from "@mui/icons-material";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
+import AppBar from "@mui/material/AppBar";
+import Box from "@mui/material/Box";
+import Toolbar from "@mui/material/Toolbar";
+import Button from "@mui/material/Button";
+import MenuIcon from "@mui/icons-material/Menu";
+import { orange } from "@mui/material/colors";
 
+const Header = () => {
+  return (
+    <Box sx={{ flexGrow: 1 }}>
+      <AppBar position="static">
+        <Toolbar>
+          <IconButton
+            size="large"
+            edge="start"
+            color="inherit"
+            aria-label="menu"
+            sx={{ mr: 2 }}
+          >
+            <MenuIcon />
+          </IconButton>
+          <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
+            Tillos Lab
+          </Typography>
+          <Button color="inherit">Salir</Button>
+        </Toolbar>
+      </AppBar>
+    </Box>
+  );
+};
 const columns = [
   { field: "id", headerName: "Rollo", width: 90 },
   {
@@ -85,9 +116,16 @@ const rows = [
   { id: 9, status: "Roxie", clientName: "Harvey", negatives: 65 },
 ];
 
+const theme = createTheme({
+  palette: {
+    primary: {
+      main: orange[500],
+    },
+  },
+});
+
 const AdminDashboard = () => {
   const { auth, subscription } = useSelector((state: any) => state);
-  const theme = useTheme();
   const [currentSubscription, setCurrentSubscription] = useState<any>(null);
 
   const getSubscription = async () => {
@@ -99,61 +137,64 @@ const AdminDashboard = () => {
   };
 
   return (
-    <Container>
-      <Grid container>
-        <Grid item xs={12}>
-          <DataGrid
-            loading={false}
-            rows={rows}
-            columns={columns}
-            getRowId={(row: any) => (row?._id ? row._id : row.id)}
-          />
-          <TableContainer component={Paper}>
-            <Table sx={{ minWidth: 650 }} aria-label="simple table">
-              <TableHead>
-                <TableRow>
-                  <TableCell>Rollo</TableCell>
-                  <TableCell align="right">Nombre</TableCell>
-                  <TableCell align="right">Status</TableCell>
-                  <TableCell align="right">Negativos</TableCell>
-                  <TableCell align="right">Fecha de ingreso</TableCell>
-                  <TableCell align="right">Fecha Maximo envio</TableCell>
-                  <TableCell align="right">Fotos</TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                <TableRow
-                  sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
-                >
-                  <TableCell component="th" scope="row">
-                    0156-kodak-200-36
-                  </TableCell>
-                  <TableCell align="right">Alicia moreno</TableCell>
-                  <TableCell align="right">Ingresado</TableCell>
-                  <TableCell align="right"></TableCell>
-                  <TableCell align="right">12/12/2024</TableCell>
-                  <TableCell align="right">12/12/2024</TableCell>
-                  <TableCell align="right">
-                    <Tooltip title="Descargar fotos">
-                      <IconButton
-                        onClick={() => console.log("Download clicked")}
-                      >
-                        <CloudDownload />
-                      </IconButton>
-                    </Tooltip>
-                    <Tooltip title="Ver fotos">
-                      <IconButton onClick={() => console.log("See clicked")}>
-                        <VisibilityIcon />
-                      </IconButton>
-                    </Tooltip>
-                  </TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
-          </TableContainer>
+    <ThemeProvider theme={theme}>
+      <Header />
+      <Container>
+        <Grid container>
+          <Grid item xs={12}>
+            <DataGrid
+              loading={false}
+              rows={rows}
+              columns={columns}
+              getRowId={(row: any) => (row?._id ? row._id : row.id)}
+            />
+            <TableContainer component={Paper}>
+              <Table sx={{ minWidth: 650 }} aria-label="simple table">
+                <TableHead>
+                  <TableRow>
+                    <TableCell>Rollo</TableCell>
+                    <TableCell align="right">Nombre</TableCell>
+                    <TableCell align="right">Status</TableCell>
+                    <TableCell align="right">Negativos</TableCell>
+                    <TableCell align="right">Fecha de ingreso</TableCell>
+                    <TableCell align="right">Fecha Maximo envio</TableCell>
+                    <TableCell align="right">Fotos</TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  <TableRow
+                    sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+                  >
+                    <TableCell component="th" scope="row">
+                      0156-kodak-200-36
+                    </TableCell>
+                    <TableCell align="right">Alicia moreno</TableCell>
+                    <TableCell align="right">Ingresado</TableCell>
+                    <TableCell align="right"></TableCell>
+                    <TableCell align="right">12/12/2024</TableCell>
+                    <TableCell align="right">12/12/2024</TableCell>
+                    <TableCell align="right">
+                      <Tooltip title="Descargar fotos">
+                        <IconButton
+                          onClick={() => console.log("Download clicked")}
+                        >
+                          <CloudDownload />
+                        </IconButton>
+                      </Tooltip>
+                      <Tooltip title="Ver fotos">
+                        <IconButton onClick={() => console.log("See clicked")}>
+                          <VisibilityIcon />
+                        </IconButton>
+                      </Tooltip>
+                    </TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </TableContainer>
+          </Grid>
         </Grid>
-      </Grid>
-    </Container>
+      </Container>
+    </ThemeProvider>
   );
 };
 
