@@ -1,4 +1,4 @@
-import { Box, IconButton, Switch, Chip, Checkbox } from "@mui/material";
+import { Box, IconButton, Switch, Chip, Checkbox, Select } from "@mui/material";
 import { updateRecord } from "../actions/updateRecord";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import StyledButton from "../styled/StyledButton";
@@ -50,6 +50,12 @@ const OrdersTable = ({
       editable: false,
     },
     {
+      field: "courier",
+      headerName: "Paquetería",
+      flex: 1,
+      editable: false,
+    },
+    {
       field: "isPaid",
       headerName: "Pagado",
       flex: 1,
@@ -85,24 +91,41 @@ const OrdersTable = ({
       renderCell: (cellValues: any) => {
         return (
           <Box>
-            <Chip
-              label={cellValues.value || "Sin status"}
-              color={
-                cellValues.value === "Ingresado"
-                  ? "error"
-                  : cellValues.value === "Procesando"
-                  ? "warning"
-                  : cellValues.value === "Listo para entrega"
-                  ? "success"
-                  : cellValues.value === "Entregado"
-                  ? "info"
-                  : cellValues.value === "Cancelado"
-                  ? "error"
-                  : "default"
-              }
-              size="small"
-              variant="outlined"
-            />
+            {isAdmin ? (
+              <Select
+                value={cellValues.value || "Sin status"}
+                //onChange={handleChange}
+                displayEmpty
+                inputProps={{ "aria-label": "Without label" }}
+                size="small"
+              >
+                <option value="Sin status">Sin status</option>
+                <option value="Ingresado">Ingresado</option>
+                <option value="Procesando">Procesando</option>
+                <option value="Listo para entrega">Listo para entrega</option>
+                <option value="Entregado">Entregado</option>
+                <option value="Cancelado">Cancelado</option>
+              </Select>
+            ) : (
+              <Chip
+                label={cellValues.value || "Sin status"}
+                color={
+                  cellValues.value === "Ingresado"
+                    ? "error"
+                    : cellValues.value === "Procesando"
+                    ? "warning"
+                    : cellValues.value === "Listo para entrega"
+                    ? "success"
+                    : cellValues.value === "Entregado"
+                    ? "info"
+                    : cellValues.value === "Cancelado"
+                    ? "error"
+                    : "default"
+                }
+                size="small"
+                variant="outlined"
+              />
+            )}
           </Box>
         );
       },
