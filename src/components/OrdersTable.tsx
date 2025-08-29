@@ -1,6 +1,6 @@
 import { Box, Switch } from "@mui/material";
 import { updateRecord } from "../actions/updateRecord";
-import { GridColDef } from "@mui/x-data-grid";
+import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import StyledButton from "../styled/StyledButton";
 import {
   Delete,
@@ -164,7 +164,14 @@ const OrdersTable = ({
       },
     },
   ];
-  return <div>OrdersTable</div>;
+  return (
+    <DataGrid
+      loading={false}
+      rows={results}
+      columns={columns}
+      getRowId={(row: any) => (row?._id ? row._id : row.id)}
+    />
+  );
 };
 
 export default OrdersTable;
