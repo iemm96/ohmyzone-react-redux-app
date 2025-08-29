@@ -1,13 +1,16 @@
-import { Box, Switch } from "@mui/material";
+import { Box, IconButton, Switch } from "@mui/material";
 import { updateRecord } from "../actions/updateRecord";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import StyledButton from "../styled/StyledButton";
 import {
+  CloudDownload,
   Delete,
+  Download,
   Edit,
   PhotoAlbum,
   PriceChange,
   Remove,
+  Visibility,
 } from "@mui/icons-material";
 
 const OrdersTable = ({
@@ -48,7 +51,7 @@ const OrdersTable = ({
     },
     {
       field: "isVisible",
-      headerName: "Visible",
+      headerName: "Negativos",
       renderCell: (cellValues: any) => {
         const currentRecords = [...results];
 
@@ -90,8 +93,9 @@ const OrdersTable = ({
     {
       field: "uid",
       headerName: "Acciones",
-      width: 600,
+      width: 250,
       headerAlign: "center",
+      hide: false,
       renderCell: (cellValues: any) => {
         return (
           <Box
@@ -106,62 +110,23 @@ const OrdersTable = ({
                 size="small"
                 color="primary"
                 variant="outlined"
-                startIcon={<PriceChange />}
+                startIcon={<CloudDownload />}
                 onClick={(event) => {
                   event.stopPropagation();
                 }}
               >
-                Zonas/Etapas
+                Descargar
               </StyledButton>
               <StyledButton
                 size="small"
-                color="primary"
+                color="secondary"
                 variant="outlined"
-                startIcon={<PriceChange />}
+                startIcon={<Visibility />}
                 onClick={(event) => {
                   event.stopPropagation();
                 }}
               >
-                Financiamiento
-              </StyledButton>
-              <StyledButton
-                size="small"
-                color="primary"
-                variant="outlined"
-                startIcon={<PhotoAlbum />}
-                onClick={(event) => {
-                  event.stopPropagation();
-                }}
-              >
-                Galería
-              </StyledButton>
-              <StyledButton
-                size="small"
-                color="primary"
-                variant="outlined"
-                startIcon={<Edit />}
-                onClick={(event) => {
-                  event.stopPropagation();
-                }}
-              >
-                Editar
-              </StyledButton>
-              <StyledButton
-                size="small"
-                color="error"
-                variant="outlined"
-                startIcon={<Delete />}
-                onClick={(event) => {
-                  event.stopPropagation();
-
-                  //setModalTitle(cellValues.row.name); //Set modal title
-
-                  //setUid(cellValues.id.toString()); //Set-up the uid to delete
-
-                  // handleModal(); //Open modal
-                }}
-              >
-                Eliminar
+                Ver
               </StyledButton>
             </>
           </Box>
