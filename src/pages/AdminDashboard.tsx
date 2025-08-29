@@ -151,15 +151,78 @@ const columns = [
 ];
 
 const rows = [
-  { id: 1, status: "Snow", clientName: "Jon", negatives: 14 },
-  { id: 2, status: "Lannister", clientName: "Cersei", negatives: 31 },
-  { id: 3, status: "Lannister", clientName: "Jaime", negatives: 31 },
-  { id: 4, status: "Stark", clientName: "Arya", negatives: 11 },
-  { id: 5, status: "Targaryen", clientName: "Daenerys", negatives: null },
-  { id: 6, status: "Melisandre", clientName: null, negatives: 150 },
-  { id: 7, status: "Clifford", clientName: "Ferrara", negatives: 44 },
-  { id: 8, status: "Frances", clientName: "Rossini", negatives: 36 },
-  { id: 9, status: "Roxie", clientName: "Harvey", negatives: 65 },
+  {
+    id: 2,
+    status: "Procesando",
+    rollName: "0157-fujifilm-400-24",
+    name: "Alice",
+    negatives: 20,
+    isPaid: true,
+  },
+  {
+    id: 3,
+    status: "Revelado",
+    rollName: "0158-kodak-100-36",
+    name: "Bob",
+    negatives: 36,
+    isPaid: false,
+  },
+  {
+    id: 4,
+    status: "Escaneado",
+    rollName: "0159-ilford-3200-36",
+    name: "Charlie",
+    negatives: 12,
+  },
+  {
+    id: 5,
+    status: "Listo para entrega",
+    rollName: "0160-agfa-200-24",
+    name: "Diana",
+    negatives: 24,
+  },
+  {
+    id: 6,
+    status: "Ingresado",
+    rollName: "0161-kodak-400-36",
+    name: "Eve",
+    negatives: 36,
+  },
+  {
+    id: 7,
+    status: "Procesando",
+    rollName: "0162-fujifilm-200-36",
+    name: "Frank",
+    negatives: 18,
+  },
+  {
+    id: 8,
+    status: "Revelado",
+    rollName: "0163-ilford-100-36",
+    name: "Grace",
+    negatives: 30,
+  },
+  {
+    id: 9,
+    status: "Escaneado",
+    rollName: "0164-kodak-800-24",
+    name: "Hank",
+    negatives: 24,
+  },
+  {
+    id: 10,
+    status: "Listo para entrega",
+    rollName: "0165-fujifilm-400-36",
+    name: "Ivy",
+    negatives: 36,
+  },
+  {
+    id: 11,
+    status: "Ingresado",
+    rollName: "0166-agfa-100-36",
+    name: "Jack",
+    negatives: 15,
+  },
 ];
 
 const theme = createTheme({
@@ -204,19 +267,7 @@ const AdminDashboard = () => {
             </Button>
           </Grid>
           <Grid item xs={12}>
-            <OrdersTable
-              results={[
-                {
-                  id: 1,
-                  status: "Snow",
-                  rollName: "0156-kodak-200-36",
-                  name: "Jon",
-                  negatives: 14,
-                },
-              ]}
-              AsyncResource="orders"
-              isAdmin={true}
-            />
+            <OrdersTable results={rows} AsyncResource="orders" isAdmin={true} />
           </Grid>
         </Grid>
       </Container>
