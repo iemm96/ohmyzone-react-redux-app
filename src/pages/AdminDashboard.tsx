@@ -49,7 +49,7 @@ const CreateOrderDrawer = ({
   open: boolean;
 }) => {
   const DrawerList = (
-    <Box sx={{ width: 250 }} role="presentation">
+    <Box sx={{ width: 450, p: 2 }} role="presentation">
       <CreateOrderForm />
       <Divider />
       <List>
