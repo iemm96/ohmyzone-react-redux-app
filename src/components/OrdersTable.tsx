@@ -1,17 +1,8 @@
-import { Box, IconButton, Switch, Chip, Checkbox, Select } from "@mui/material";
+import { Box, Chip, Checkbox, Select, MenuItem } from "@mui/material";
 import { updateRecord } from "../actions/updateRecord";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import StyledButton from "../styled/StyledButton";
-import {
-  CloudDownload,
-  Delete,
-  Download,
-  Edit,
-  PhotoAlbum,
-  PriceChange,
-  Remove,
-  Visibility,
-} from "@mui/icons-material";
+import { CloudDownload, Remove, Visibility } from "@mui/icons-material";
 
 const OrdersTable = ({
   results,
@@ -75,7 +66,7 @@ const OrdersTable = ({
           >
             <Checkbox
               checked={results[index]?.isPaid}
-              disabled={cellValues.value === "undefined"}
+              disabled={true}
               //onChange={handleChange}
               color="primary"
             />
@@ -99,12 +90,14 @@ const OrdersTable = ({
                 inputProps={{ "aria-label": "Without label" }}
                 size="small"
               >
-                <option value="Sin status">Sin status</option>
-                <option value="Ingresado">Ingresado</option>
-                <option value="Procesando">Procesando</option>
-                <option value="Listo para entrega">Listo para entrega</option>
-                <option value="Entregado">Entregado</option>
-                <option value="Cancelado">Cancelado</option>
+                <MenuItem value="Sin status">Sin status</MenuItem>
+                <MenuItem value="Ingresado">Ingresado</MenuItem>
+                <MenuItem value="Procesando">Procesando</MenuItem>
+                <MenuItem value="Listo para entrega">
+                  Listo para entrega
+                </MenuItem>
+                <MenuItem value="Entregado">Entregado</MenuItem>
+                <MenuItem value="Cancelado">Cancelado</MenuItem>
               </Select>
             ) : (
               <Chip
