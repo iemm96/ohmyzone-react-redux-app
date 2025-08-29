@@ -40,6 +40,7 @@ import ListItemText from "@mui/material/ListItemText";
 import InboxIcon from "@mui/icons-material/MoveToInbox";
 import MailIcon from "@mui/icons-material/Mail";
 import CreateOrderForm from "../components/CreateOrderForm";
+import OrdersTable from "../components/OrdersTable";
 
 const CreateOrderDrawer = ({
   toggleDrawer,
@@ -203,6 +204,7 @@ const AdminDashboard = () => {
             </Button>
           </Grid>
           <Grid item xs={12}>
+            <OrdersTable results={[]} AsyncResource="orders" />
             <DataGrid
               loading={false}
               rows={rows}
