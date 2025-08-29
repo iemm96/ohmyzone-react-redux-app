@@ -1,4 +1,4 @@
-import { Box, IconButton, Switch } from "@mui/material";
+import { Box, IconButton, Switch, Chip, Checkbox } from "@mui/material";
 import { updateRecord } from "../actions/updateRecord";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import StyledButton from "../styled/StyledButton";
@@ -50,6 +50,64 @@ const OrdersTable = ({
       editable: false,
     },
     {
+      field: "isPaid",
+      headerName: "Pagado",
+      flex: 1,
+      editable: false,
+      renderCell: (cellValues: any) => {
+        const currentRecords = [...results];
+        const index = currentRecords.findIndex((item) =>
+          item._id ? item._id === cellValues.id : item.id === cellValues.id
+        );
+        return (
+          <Box
+            sx={{
+              width: "100%",
+              justifyContent: "space-around",
+              display: "flex",
+            }}
+          >
+            <Checkbox
+              checked={results[index]?.isPaid}
+              disabled={cellValues.value === "undefined"}
+              //onChange={handleChange}
+              color="primary"
+            />
+          </Box>
+        );
+      },
+    },
+    {
+      field: "status",
+      headerName: "Status",
+      flex: 1,
+      editable: false,
+      renderCell: (cellValues: any) => {
+        return (
+          <Box>
+            <Chip
+              label={cellValues.value || "Sin status"}
+              color={
+                cellValues.value === "Ingresado"
+                  ? "error"
+                  : cellValues.value === "Procesando"
+                  ? "warning"
+                  : cellValues.value === "Listo para entrega"
+                  ? "success"
+                  : cellValues.value === "Entregado"
+                  ? "info"
+                  : cellValues.value === "Cancelado"
+                  ? "error"
+                  : "default"
+              }
+              size="small"
+              variant="outlined"
+            />
+          </Box>
+        );
+      },
+    },
+    {
       field: "isVisible",
       headerName: "Negativos",
       renderCell: (cellValues: any) => {
@@ -58,6 +116,7 @@ const OrdersTable = ({
         const index = currentRecords.findIndex((item) =>
           item._id ? item._id === cellValues.id : item.id === cellValues.id
         );
+
         const handleChange = async () => {
           await updateRecord(
             AsyncResource,
@@ -81,10 +140,11 @@ const OrdersTable = ({
               display: "flex",
             }}
           >
-            <Switch
-              checked={results[index]?.isVisible}
+            <Checkbox
+              checked={true || results[index]?.isVisible}
               disabled={cellValues.value === "undefined"}
               onChange={handleChange}
+              color="primary"
             />
           </Box>
         );
@@ -119,7 +179,7 @@ const OrdersTable = ({
               </StyledButton>
               <StyledButton
                 size="small"
-                color="secondary"
+                color="primary"
                 variant="outlined"
                 startIcon={<Visibility />}
                 onClick={(event) => {
