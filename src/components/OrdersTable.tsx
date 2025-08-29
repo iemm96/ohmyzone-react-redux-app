@@ -13,9 +13,11 @@ import {
 const OrdersTable = ({
   results,
   AsyncResource,
+  isAdmin,
 }: {
   results: any;
   AsyncResource: string;
+  isAdmin: boolean;
 }) => {
   const ActionButtons = (rowData: any) => (
     <>
@@ -35,7 +37,14 @@ const OrdersTable = ({
       field: "name",
       headerName: "Nombre",
       flex: 1,
-      editable: true,
+      editable: false,
+      hide: !isAdmin,
+    },
+    {
+      field: "rollName",
+      headerName: "Rollo",
+      flex: 1,
+      editable: false,
     },
     {
       field: "isVisible",
@@ -92,80 +101,78 @@ const OrdersTable = ({
               display: "flex",
             }}
           >
-            {ActionButtons ? (
-              ActionButtons(cellValues)
-            ) : (
-              <>
-                <StyledButton
-                  size="small"
-                  color="primary"
-                  variant="outlined"
-                  startIcon={<PriceChange />}
-                  onClick={(event) => {
-                    event.stopPropagation();
-                  }}
-                >
-                  Zonas/Etapas
-                </StyledButton>
-                <StyledButton
-                  size="small"
-                  color="primary"
-                  variant="outlined"
-                  startIcon={<PriceChange />}
-                  onClick={(event) => {
-                    event.stopPropagation();
-                  }}
-                >
-                  Financiamiento
-                </StyledButton>
-                <StyledButton
-                  size="small"
-                  color="primary"
-                  variant="outlined"
-                  startIcon={<PhotoAlbum />}
-                  onClick={(event) => {
-                    event.stopPropagation();
-                  }}
-                >
-                  Galería
-                </StyledButton>
-                <StyledButton
-                  size="small"
-                  color="primary"
-                  variant="outlined"
-                  startIcon={<Edit />}
-                  onClick={(event) => {
-                    event.stopPropagation();
-                  }}
-                >
-                  Editar
-                </StyledButton>
-                <StyledButton
-                  size="small"
-                  color="error"
-                  variant="outlined"
-                  startIcon={<Delete />}
-                  onClick={(event) => {
-                    event.stopPropagation();
+            <>
+              <StyledButton
+                size="small"
+                color="primary"
+                variant="outlined"
+                startIcon={<PriceChange />}
+                onClick={(event) => {
+                  event.stopPropagation();
+                }}
+              >
+                Zonas/Etapas
+              </StyledButton>
+              <StyledButton
+                size="small"
+                color="primary"
+                variant="outlined"
+                startIcon={<PriceChange />}
+                onClick={(event) => {
+                  event.stopPropagation();
+                }}
+              >
+                Financiamiento
+              </StyledButton>
+              <StyledButton
+                size="small"
+                color="primary"
+                variant="outlined"
+                startIcon={<PhotoAlbum />}
+                onClick={(event) => {
+                  event.stopPropagation();
+                }}
+              >
+                Galería
+              </StyledButton>
+              <StyledButton
+                size="small"
+                color="primary"
+                variant="outlined"
+                startIcon={<Edit />}
+                onClick={(event) => {
+                  event.stopPropagation();
+                }}
+              >
+                Editar
+              </StyledButton>
+              <StyledButton
+                size="small"
+                color="error"
+                variant="outlined"
+                startIcon={<Delete />}
+                onClick={(event) => {
+                  event.stopPropagation();
 
-                    //setModalTitle(cellValues.row.name); //Set modal title
+                  //setModalTitle(cellValues.row.name); //Set modal title
 
-                    //setUid(cellValues.id.toString()); //Set-up the uid to delete
+                  //setUid(cellValues.id.toString()); //Set-up the uid to delete
 
-                    // handleModal(); //Open modal
-                  }}
-                >
-                  Eliminar
-                </StyledButton>
-              </>
-            )}
+                  // handleModal(); //Open modal
+                }}
+              >
+                Eliminar
+              </StyledButton>
+            </>
           </Box>
         );
       },
     },
   ];
+
   return (
     <DataGrid
+      sx={{ height: 600, width: "100%" }}
       loading={false}
       rows={results}
       columns={columns}
