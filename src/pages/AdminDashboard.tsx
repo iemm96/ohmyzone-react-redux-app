@@ -166,6 +166,7 @@ const rows = [
     name: "Bob",
     negatives: 36,
     isPaid: false,
+    courier: "Casa Quetzal",
   },
   {
     id: 4,
